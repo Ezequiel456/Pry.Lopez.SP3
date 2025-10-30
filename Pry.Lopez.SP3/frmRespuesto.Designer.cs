@@ -33,21 +33,23 @@
             lblNumero = new Label();
             lblDescripcion = new Label();
             lblPrecio = new Label();
-            cmbxMarca = new ComboBox();
+            cmbMarca = new ComboBox();
             txtPrecio = new TextBox();
             btnAgregar = new Button();
-            mskNúmero = new MaskedTextBox();
-            radioButton1 = new RadioButton();
-            radioButton2 = new RadioButton();
             btnLimpiar = new Button();
             lblIngresaElRespuesto = new Label();
-            textBox1 = new TextBox();
+            txtDescripcion = new TextBox();
             lblConsultaDeRespuesto = new Label();
             lblMarca = new Label();
-            comboBox1 = new ComboBox();
+            cmbMarcaConsulta = new ComboBox();
             lblOrigen2 = new Label();
-            radioButton3 = new RadioButton();
-            radioButton4 = new RadioButton();
+            NupNúmero = new NumericUpDown();
+            cmbOrigen = new ComboBox();
+            btnBuscar = new Button();
+            lstConsulta = new ListBox();
+            rdbNacionalConsulta = new RadioButton();
+            rdbInternacionalConsulta = new RadioButton();
+            ((System.ComponentModel.ISupportInitialize)NupNúmero).BeginInit();
             SuspendLayout();
             // 
             // lblMarcaDeRespuesto
@@ -100,15 +102,15 @@
             lblPrecio.TabIndex = 7;
             lblPrecio.Text = "Precio";
             // 
-            // cmbxMarca
+            // cmbMarca
             // 
-            cmbxMarca.FormattingEnabled = true;
-            cmbxMarca.Items.AddRange(new object[] { "(P)Peugot", "(F)Fiat", "(R)Renault" });
-            cmbxMarca.Location = new Point(73, 77);
-            cmbxMarca.Name = "cmbxMarca";
-            cmbxMarca.Size = new Size(121, 23);
-            cmbxMarca.TabIndex = 8;
-//            cmbxMarca.SelectedIndexChanged += this.comboBox2_SelectedIndexChanged;
+            cmbMarca.FormattingEnabled = true;
+            cmbMarca.Items.AddRange(new object[] { "­", "P", "F", "R" });
+            cmbMarca.Location = new Point(73, 77);
+            cmbMarca.Name = "cmbMarca";
+            cmbMarca.Size = new Size(121, 23);
+            cmbMarca.TabIndex = 8;
+            cmbMarca.SelectedIndexChanged += cmbxMarca_SelectedIndexChanged;
             // 
             // txtPrecio
             // 
@@ -127,37 +129,7 @@
             btnAgregar.TabIndex = 12;
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = true;
-            //btnAgregar.Click += this.btnAgregar_Click;
-            // 
-            // mskNúmero
-            // 
-            mskNúmero.Location = new Point(266, 77);
-            mskNúmero.Mask = "000-000";
-            mskNúmero.Name = "mskNúmero";
-            mskNúmero.Size = new Size(121, 23);
-            mskNúmero.TabIndex = 13;
-            // 
-            // radioButton1
-            // 
-            radioButton1.AutoSize = true;
-            radioButton1.Location = new Point(379, 131);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(72, 19);
-            radioButton1.TabIndex = 14;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "Nacional";
-            radioButton1.UseVisualStyleBackColor = true;
-            // 
-            // radioButton2
-            // 
-            radioButton2.AutoSize = true;
-            radioButton2.Location = new Point(225, 131);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new Size(94, 19);
-            radioButton2.TabIndex = 15;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "Internacional";
-            radioButton2.UseVisualStyleBackColor = true;
+            btnAgregar.Click += btnAgregar_Click;
             // 
             // btnLimpiar
             // 
@@ -169,32 +141,33 @@
             btnLimpiar.TabIndex = 16;
             btnLimpiar.Text = "Limpiar";
             btnLimpiar.UseVisualStyleBackColor = true;
+            btnLimpiar.Click += btnLimpiar_Click;
             // 
             // lblIngresaElRespuesto
             // 
             lblIngresaElRespuesto.AutoSize = true;
             lblIngresaElRespuesto.Font = new Font("Cambria", 20.25F, FontStyle.Bold | FontStyle.Italic | FontStyle.Underline, GraphicsUnit.Point, 0);
-            lblIngresaElRespuesto.ForeColor = SystemColors.GrayText;
+            lblIngresaElRespuesto.ForeColor = Color.MidnightBlue;
             lblIngresaElRespuesto.Location = new Point(187, 9);
             lblIngresaElRespuesto.Name = "lblIngresaElRespuesto";
             lblIngresaElRespuesto.Size = new Size(264, 32);
             lblIngresaElRespuesto.TabIndex = 17;
             lblIngresaElRespuesto.Text = "Ingresa El Respuesto";
             // 
-            // textBox1
+            // txtDescripcion
             // 
-            textBox1.Location = new Point(171, 178);
-            textBox1.Multiline = true;
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(280, 73);
-            textBox1.TabIndex = 18;
+            txtDescripcion.Location = new Point(171, 178);
+            txtDescripcion.Multiline = true;
+            txtDescripcion.Name = "txtDescripcion";
+            txtDescripcion.Size = new Size(280, 73);
+            txtDescripcion.TabIndex = 18;
             // 
             // lblConsultaDeRespuesto
             // 
             lblConsultaDeRespuesto.AutoSize = true;
             lblConsultaDeRespuesto.Font = new Font("Segoe UI Semibold", 20.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblConsultaDeRespuesto.ForeColor = SystemColors.ControlDarkDark;
-            lblConsultaDeRespuesto.Location = new Point(171, 301);
+            lblConsultaDeRespuesto.ForeColor = Color.MidnightBlue;
+            lblConsultaDeRespuesto.Location = new Point(171, 297);
             lblConsultaDeRespuesto.Name = "lblConsultaDeRespuesto";
             lblConsultaDeRespuesto.Size = new Size(293, 37);
             lblConsultaDeRespuesto.TabIndex = 19;
@@ -204,73 +177,110 @@
             // 
             lblMarca.AutoSize = true;
             lblMarca.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblMarca.Location = new Point(73, 364);
+            lblMarca.Location = new Point(23, 458);
             lblMarca.Name = "lblMarca";
             lblMarca.Size = new Size(41, 15);
             lblMarca.TabIndex = 20;
             lblMarca.Text = "Marca";
             // 
-            // comboBox1
+            // cmbMarcaConsulta
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "(P)Peugot", "(F)Fiat", "(R)Renault" });
-            comboBox1.Location = new Point(73, 382);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(121, 23);
-            comboBox1.TabIndex = 21;
+            cmbMarcaConsulta.FormattingEnabled = true;
+            cmbMarcaConsulta.Items.AddRange(new object[] { "P", "F", "R" });
+            cmbMarcaConsulta.Location = new Point(94, 455);
+            cmbMarcaConsulta.Name = "cmbMarcaConsulta";
+            cmbMarcaConsulta.Size = new Size(121, 23);
+            cmbMarcaConsulta.TabIndex = 21;
             // 
             // lblOrigen2
             // 
             lblOrigen2.AutoSize = true;
             lblOrigen2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblOrigen2.Location = new Point(266, 385);
+            lblOrigen2.Location = new Point(309, 458);
             lblOrigen2.Name = "lblOrigen2";
             lblOrigen2.Size = new Size(45, 15);
             lblOrigen2.TabIndex = 22;
             lblOrigen2.Text = "Origen";
             // 
-            // radioButton3
+            // NupNúmero
             // 
-            radioButton3.AutoSize = true;
-            radioButton3.Location = new Point(337, 364);
-            radioButton3.Name = "radioButton3";
-            radioButton3.Size = new Size(72, 19);
-            radioButton3.TabIndex = 23;
-            radioButton3.TabStop = true;
-            radioButton3.Text = "Nacional";
-            radioButton3.UseVisualStyleBackColor = true;
+            NupNúmero.Location = new Point(266, 78);
+            NupNúmero.Name = "NupNúmero";
+            NupNúmero.Size = new Size(120, 23);
+            NupNúmero.TabIndex = 25;
             // 
-            // radioButton4
+            // cmbOrigen
             // 
-            radioButton4.AutoSize = true;
-            radioButton4.Location = new Point(337, 406);
-            radioButton4.Name = "radioButton4";
-            radioButton4.Size = new Size(94, 19);
-            radioButton4.TabIndex = 24;
-            radioButton4.TabStop = true;
-            radioButton4.Text = "Internacional";
-            radioButton4.UseVisualStyleBackColor = true;
+            cmbOrigen.FormattingEnabled = true;
+            cmbOrigen.Items.AddRange(new object[] { "N", "I" });
+            cmbOrigen.Location = new Point(214, 128);
+            cmbOrigen.Name = "cmbOrigen";
+            cmbOrigen.Size = new Size(172, 23);
+            cmbOrigen.TabIndex = 26;
+            // 
+            // btnBuscar
+            // 
+            btnBuscar.Location = new Point(561, 455);
+            btnBuscar.Name = "btnBuscar";
+            btnBuscar.Size = new Size(74, 26);
+            btnBuscar.TabIndex = 28;
+            btnBuscar.Text = "Buscar";
+            btnBuscar.UseVisualStyleBackColor = true;
+            btnBuscar.Click += btnBuscar_Click;
+            // 
+            // lstConsulta
+            // 
+            lstConsulta.FormattingEnabled = true;
+            lstConsulta.ItemHeight = 15;
+            lstConsulta.Location = new Point(171, 337);
+            lstConsulta.Name = "lstConsulta";
+            lstConsulta.Size = new Size(280, 94);
+            lstConsulta.TabIndex = 29;
+            // 
+            // rdbNacionalConsulta
+            // 
+            rdbNacionalConsulta.AutoSize = true;
+            rdbNacionalConsulta.Location = new Point(370, 447);
+            rdbNacionalConsulta.Name = "rdbNacionalConsulta";
+            rdbNacionalConsulta.Size = new Size(72, 19);
+            rdbNacionalConsulta.TabIndex = 30;
+            rdbNacionalConsulta.TabStop = true;
+            rdbNacionalConsulta.Text = "Nacional";
+            rdbNacionalConsulta.UseVisualStyleBackColor = true;
+            // 
+            // rdbInternacionalConsulta
+            // 
+            rdbInternacionalConsulta.AutoSize = true;
+            rdbInternacionalConsulta.Location = new Point(370, 472);
+            rdbInternacionalConsulta.Name = "rdbInternacionalConsulta";
+            rdbInternacionalConsulta.Size = new Size(94, 19);
+            rdbInternacionalConsulta.TabIndex = 31;
+            rdbInternacionalConsulta.TabStop = true;
+            rdbInternacionalConsulta.Text = "Internacional";
+            rdbInternacionalConsulta.UseVisualStyleBackColor = true;
             // 
             // frmRespuestoAutos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.Azure;
             ClientSize = new Size(677, 515);
-            Controls.Add(radioButton4);
-            Controls.Add(radioButton3);
+            Controls.Add(rdbInternacionalConsulta);
+            Controls.Add(rdbNacionalConsulta);
+            Controls.Add(lstConsulta);
+            Controls.Add(btnBuscar);
+            Controls.Add(cmbOrigen);
+            Controls.Add(NupNúmero);
             Controls.Add(lblOrigen2);
-            Controls.Add(comboBox1);
+            Controls.Add(cmbMarcaConsulta);
             Controls.Add(lblMarca);
             Controls.Add(lblConsultaDeRespuesto);
-            Controls.Add(textBox1);
+            Controls.Add(txtDescripcion);
             Controls.Add(lblIngresaElRespuesto);
             Controls.Add(btnLimpiar);
-            Controls.Add(radioButton2);
-            Controls.Add(radioButton1);
-            Controls.Add(mskNúmero);
             Controls.Add(btnAgregar);
             Controls.Add(txtPrecio);
-            Controls.Add(cmbxMarca);
+            Controls.Add(cmbMarca);
             Controls.Add(lblPrecio);
             Controls.Add(lblDescripcion);
             Controls.Add(lblNumero);
@@ -279,6 +289,7 @@
             Name = "frmRespuestoAutos";
             Text = "Venta de Respuesto";
             Load += frm_Load;
+            ((System.ComponentModel.ISupportInitialize)NupNúmero).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -289,20 +300,21 @@
         private Label lblNumero;
         private Label lblDescripcion;
         private Label lblPrecio;
-        private ComboBox cmbxMarca;
+        private ComboBox cmbMarca;
         private TextBox txtPrecio;
         private Button btnAgregar;
-        private MaskedTextBox mskNúmero;
-        private RadioButton radioButton1;
-        private RadioButton radioButton2;
         private Button btnLimpiar;
         private Label lblIngresaElRespuesto;
-        private TextBox textBox1;
+        private TextBox txtDescripcion;
         private Label lblConsultaDeRespuesto;
         private Label lblMarca;
-        private ComboBox comboBox1;
+        private ComboBox cmbMarcaConsulta;
         private Label lblOrigen2;
-        private RadioButton radioButton3;
-        private RadioButton radioButton4;
+        private NumericUpDown NupNúmero;
+        private ComboBox cmbOrigen;
+        private Button btnBuscar;
+        private ListBox lstConsulta;
+        private RadioButton rdbNacionalConsulta;
+        private RadioButton rdbInternacionalConsulta;
     }
 }
